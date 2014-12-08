@@ -19,6 +19,8 @@ Now that you have defined who is receiving the emails, you need to define the te
 
 ![screen shot 2014-12-08 at 2 42 56 am](https://cloud.githubusercontent.com/assets/685027/5336120/31e0741c-7e85-11e4-8af3-25e0a0090041.png)
 
+### Validation
+
 Once you have your templates configured, it's time to start thinking about when your email is going to send. You have quite a few options. If any of the conditionals fail to validate, the email will not get sent. The first validation rule is *Triggers*. You can define if new and/or edited entries should fire an email.
 
 ![screen shot 2014-12-08 at 2 43 04 am](https://cloud.githubusercontent.com/assets/685027/5336136/7b231ee0-7e85-11e4-8836-e404c774bb0e.png)
@@ -38,6 +40,8 @@ The fourth validation rule is *Statuses*. If the entry does have one of the defi
 The last validation rule is *Extra Conditionals*. This field allows you to define arbitrary logic using the Twig template engine. If the field contents is parsed and returns `FALSE`, the email will not send.
 
 ![screen shot 2014-12-08 at 2 43 24 am](https://cloud.githubusercontent.com/assets/685027/5336189/28a4e788-7e86-11e4-8411-d5d8c0b0e222.png)
+
+### Services
 
 Once you have all your parcel validation rules configured, the last thing to do is set the service. The service is what actually sends the email. In some cases, the services don't send emails at all. For example, a service could send an HTTP request or an SMS text message. It's really up to the implementation of each service to determine what it can do. This guide focusses on the Craft service. Use it and it will send email using your system configuration.
 
