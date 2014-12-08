@@ -25,9 +25,6 @@ Before you can use your classes in Postmaster you must register them.
 	// One parcel type at a time
 	craft()->postmaster->registerParcelType('Craft\FooParcelType');
 
-	// One parcel type at a time
-	craft()->postmaster->registerParcelType('Craft\FooParcelType');
-
 ### ParcelType Api
 
 The 
