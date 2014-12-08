@@ -50,7 +50,7 @@ Before you can use your classes in Postmaster you must register them.
 			$parcel = $this->parcel;
 
 			// Bind the event, this is any event (or events) you want
-			$this->craft()->on('some.event', function(\Craft\Event $event) use ($settings, $parcel)
+			$this->craft()->on('some.event', function(Event $event) use ($settings, $parcel)
 	        {
 	        	// Note, if the $settings var is an object that implements ParseInterface,
 	        	// it is then parseable. Otherwise, implement your own parsing logic.
