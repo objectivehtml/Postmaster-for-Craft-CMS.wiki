@@ -1,4 +1,4 @@
-****Developers can take complete control of Postmaster and harness the power of its underlying API's. The following are the API's current available to developers.
+Developers can take complete control of Postmaster and harness the power of its underlying API's. The following are the API's current available to developers.
 
 1. [ParcelType API](#parcelType)
 2. [Service API](#service)
@@ -25,6 +25,65 @@ Before you can use your classes in Postmaster you must register them.
 	// One parcel type at a time
 	craft()->postmaster->registerParcelType('Craft\FooParcelType');
 
-### ParcelType Api
+### ParcelType API
 
-The 
+`ParcelTypes` allow you to create different types of parcels that do different things beyond the default. These parcels can fire at anytime and can perform any arbitrary code you need. The great thing about creating your own `ParcelType` compared to rolling your own solution is that that you inherent all the services provided by Postmaster. For instances, you can can create your own interface, settings, and event binding logic, then pass all that to whatever service the user chooses. It's extremely fast to create custom notifications using `ParcelTypes`.
+
+	<?php
+	namespace Craft;
+
+	use Craft\Plugins\Postmaster\Components\BaseParcelType;
+
+	class MyParcelType extends BaseParcelType {
+		
+		// The name of your service and how it will appear in the app
+		public $name = 'My Parcel Type';
+
+		// A unique camelCased string used programmatically in the app
+		public $id = 'myParcelType';
+
+		// Do something at the start
+		public function init()
+		{
+			// Set some stuff since we can't use "$this" in callback in PHP 5.3, super lame
+			$settings = $this->settings;
+			$parcel = $this->parcel;
+
+			// Bind the event, this is any event (or events) you want
+			$this->craft()->on('some.event', function(\Craft\Event $event) use ($settings, $parcel)
+	        {
+	        	// Note, if the $settings var is an object that implements ParseInterface,
+	        	// it is then parseable. Otherwise, implement your own parsing logic.
+
+	         	// Super simple, just create a Postmaster_TransportModel and give
+	         	// it a service, some settings, and some data for later use (by a service maybe).
+	            $obj = new Postmaster_TransportModel(array(
+	                'service' => $parcel->service,
+	                'settings' => $settings->parse($data),
+	                'data' => array()
+	            ));
+
+	            // Send Postmaster_TransportModel to the parcel and let the API's
+	            // do the wrest... 
+	           	$parcel->send($obj);
+	        }
+		}
+
+		// Get your input fields html (appears in the Parcel tab)
+		public function getInputHtml(Array $data = array())
+		{
+			return $this->craft()->templates->render('myplugin/myParcelType/fields', $data);	
+		}
+
+		// Gets your settings html (appears in the Settings tab)
+		public function getSettingsInputHtml(Array $data = array())
+		{
+			return $this->craft()->templates->render('myplugin/myParcelType/settings', $data);	
+		}
+
+		// Gets the models of settings the correlates to your input fields
+		public function getSettingsModelClassName()
+		{
+			return '\Craft\MyParcelTypeSettingsModel.php';
+		}
+	}
