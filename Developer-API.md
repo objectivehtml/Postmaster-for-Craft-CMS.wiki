@@ -46,7 +46,10 @@ Before you can use your classes in Postmaster you must register them.
 		public function init()
 		{
 			// Set some stuff since we can't use "$this" in callback in PHP 5.3, super lame
+			// $settings is the model your set in the `getSettingsModelClassName()`
 			$settings = $this->settings;
+
+			// $parcel is a `Postmaster_ParcelModel` object
 			$parcel = $this->parcel;
 
 			// Bind the event, this is any event (or events) you want
