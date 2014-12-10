@@ -21,13 +21,13 @@ Now that you have defined who is receiving the emails, you need to define the te
 
 ### Validation
 
-Once you have your templates configured, it's time to start thinking about when your email is going to send. You have quite a few options. If any of the conditionals fail to validate, the email will not get sent. The first validation rule is *Triggers*. You can define if new and/or edited entries should fire an email.
-
-![screen shot 2014-12-08 at 2 43 04 am](https://cloud.githubusercontent.com/assets/685027/5336136/7b231ee0-7e85-11e4-8836-e404c774bb0e.png)
-
-The next validation rule is *Events*. This tells the system when to attempt to send the email.
+The first validation rule is *Events*. This tells the system when to attempt to send the email.
 
 ![screen shot 2014-12-08 at 2 43 10 am](https://cloud.githubusercontent.com/assets/685027/5336153/b2c41980-7e85-11e4-94c5-58dfc7b23446.png)
+
+Once you have your events configured, it's time to start thinking about when your email is going to send. You have quite a few options. If any of the conditionals fail to validate, the email will not get sent. The first validation rule is *Triggers*. You can define if new and/or edited entries should fire an email.
+
+![screen shot 2014-12-08 at 2 43 04 am](https://cloud.githubusercontent.com/assets/685027/5336136/7b231ee0-7e85-11e4-8836-e404c774bb0e.png)
 
 The third validation rule is *Sections*. This allows you to limit which sections will used to send the email. If the entry does not belong in one of the defined sections, it will not send.
 
