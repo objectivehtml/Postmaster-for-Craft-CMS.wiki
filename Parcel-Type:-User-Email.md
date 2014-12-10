@@ -24,6 +24,7 @@ The following events are used in this parcel type:
 - users.onUnlockUser
 - users.onUnsuspendUser
 - users.onVerifyUser
+
 ---
 
 ### Settings
