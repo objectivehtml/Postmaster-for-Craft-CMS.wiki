@@ -3,7 +3,7 @@ Developers can take complete control of Postmaster and harness the power of its 
 1. [ParcelType API](#parceltype-api)
 2. [Service API](#service)
 
-### Registering Objects
+### Registering Classes
 
 Before you can use your classes in Postmaster you must register them.
 
