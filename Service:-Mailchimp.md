@@ -9,4 +9,5 @@ This action will create and send a campaign for each subscriber list that is spe
 ### Options
 
 - **Campaign Title**
+
   A static or dynamic value that will be used for campaign title. If this field is left blank, the subject field will be used by default.
