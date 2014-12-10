@@ -90,3 +90,54 @@ Before you can use your classes in Postmaster you must register them.
 			return '\Craft\MyParcelTypeSettingsModel.php';
 		}
 	}
+
+## Service API
+
+`Services` are the classes that actually facilitate the sending of requests. The Services API allows developers to perform arbitrary logic to send a message with any service.
+
+	<?php
+	namespace Craft;
+
+	use Craft\Postmaster_TransportModel;
+	use Craft\Plugins\Postmaster\Components\BaseService;
+	use Craft\Plugins\Postmaster\Responses\TransportResponse;
+	use \Guzzle\Http\Client;
+
+	class MyService extends BaseService {
+
+		public $name = 'My Service';
+
+		public $id = 'myService';
+
+		public function send(Postmaster_TransportModel $model)
+		{
+			$response = new TransportResponse($model);
+
+			try
+			{
+				$client = new Client();
+				
+				$request = $client->post($this->settings->url, array(), $this->settings->postVars);
+
+				$request->send();
+
+			}
+			catch(\Exception $e)
+			{
+				$response->addError($e->getMessage());
+				$response->setSuccess(false);
+			}
+
+			return $response;
+		}
+
+		public function getInputHtml(Array $data = array())
+		{
+			return $this->craft()->templates->render('myplugin/myservice/settings', $data);
+		}
+
+		public function getSettingsModelClassName()
+		{
+			return '\Craft\MyPlugin_MyServiceModel';
+		}
+	}
