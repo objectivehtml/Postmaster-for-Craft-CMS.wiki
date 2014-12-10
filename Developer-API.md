@@ -7,25 +7,31 @@ Developers can take complete control of Postmaster and harness the power of its 
 
 ### Registering Classes
 
-Postmaster allows developers to extend the core classes within their own plugins. When Postmaster is updated, your classes will never be overwritten. Before you can use your new classes in Postmaster you must register them so they will be recognized in the control panel. Once you register your classes, they will be available for immediate use.
+Postmaster allows developers to extend the core classes within their own plugins. When Postmaster is updated, your classes will never be overwritten. Before you can use your new classes in Postmaster you must register them so they will be recognized in the control panel. Once you register your classes, they will be available for immediate use. It's best practice to register your classes in the `MyFooPlugin::init()` method. You must bind your classes after `postmaster.init` event as fired to ensure Postmaster is properly loaded.
 
-	// Register multiple services at once
-	craft()->postmaster->registerServices(array(
-	    'Craft\FooService',
-	    'Craft\YourService',
-	));
+	public function init()
+	{
+		craft()->on('postmaster.init', function(Event $event)
+		{
+			// Register multiple services at once
+			craft()->postmaster->registerServices(array(
+			    'Craft\FooService',
+			    'Craft\YourService',
+			));
 
-	// One service at a time
-	craft()->postmaster->registerService('Craft\FooService');
+			// One service at a time
+			craft()->postmaster->registerService('Craft\FooService');
 
-	// Register multiple parcel types at once
-	craft()->postmaster->registerParcelTypes(array(
-	    'Craft\FooParcelType',
-	    'Craft\YourParcelType',
-	));
+			// Register multiple parcel types at once
+			craft()->postmaster->registerParcelTypes(array(
+			    'Craft\FooParcelType',
+			    'Craft\YourParcelType',
+			));
 
-	// One parcel type at a time
-	craft()->postmaster->registerParcelType('Craft\FooParcelType');
+			// One parcel type at a time
+			craft()->postmaster->registerParcelType('Craft\FooParcelType');
+		});
+	}
 
 ## ParcelType API
 
