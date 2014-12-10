@@ -5,7 +5,7 @@ Developers can take complete control of Postmaster and harness the power of its 
 
 ### Registering Classes
 
-Before you can use your classes in Postmaster you must register them.
+Postmaster allows developers to extend the core classes within their own plugins. When Postmaster is updated, your classes will never be overwritten. Before you can use your new classes in Postmaster you must register them so they will be recognized in the control panel. Once you register your classes, they will be available for immediate use.
 
 	// Register multiple services at once
 	craft()->postmaster->registerServices(array(
