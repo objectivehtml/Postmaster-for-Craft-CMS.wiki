@@ -3,9 +3,27 @@
 The User Email parcel type can send emails when users are saved, logged in, logged out, activated, deleted, before password is set, after password is set, suspended, unsuspended, unlocked, and/or verified. 
 You can also specify HTML and plain text templates, along with sending the email with any service.
 
-1. [Settings](#settings)
-2. [Variables](#variables)
+1. [Events](#events)
+2. [Settings](#settings)
+3. [Variables](#variables)
 
+---
+
+### Events
+
+The following events are used in this parcel type:
+
+- users.onSaveUser
+- users.onLogin
+- users.onLogout
+- users.onActivateUser
+- users.onDeleteUser
+- users.onBeforeSetPassword
+- users.onSetPassword
+- users.onSuspendUser
+- users.onUnlockUser
+- users.onUnsuspendUser
+- users.onVerifyUser
 ---
 
 ### Settings
