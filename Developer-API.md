@@ -3,7 +3,7 @@
 Developers can take complete control of Postmaster and harness the power of its underlying API's. The following are the API's current available to developers.
 
 1. [ParcelType API](#parceltype-api)
-2. [Service API](#service)
+2. [Service API](#service-api)
 
 ### Registering Classes
 
