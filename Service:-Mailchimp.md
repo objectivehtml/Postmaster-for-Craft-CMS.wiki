@@ -6,8 +6,6 @@ The Mailchimp service allows you to create and send email campaigns or subscribe
 
 This action will create and send a campaign for each subscriber list that is specified. You can send to multiple lists of subscribers with the same request.
 
-#### Options
-
-### Campaign Title ###
+#### Campaign Title ####
 
 A static or dynamic value that will be used for campaign title. If this field is left blank, the subject field will be used by default.
