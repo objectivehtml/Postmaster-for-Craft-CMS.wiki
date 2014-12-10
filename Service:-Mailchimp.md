@@ -2,7 +2,9 @@
 
 The Mailchimp service allows you to create and send email campaigns or subscribe users to lists. This service can be configured to perform either action. Each action has it's own set of settings and can be configured to your needs.
 
-## Create and Send Campaign
+1. [Create and Send Campaign]()
+
+### Create and Send Campaign
 
 This action will create and send a campaign for each subscriber list that is specified. You can send to multiple lists of subscribers with the same request.
 
@@ -26,7 +28,7 @@ Do you want to track the clicks for the HTML template?
 
 Do you want to track the clicks for the plain text template?
 
-## Subscribe to Lists
+### Subscribe to Lists
 
 This action will subscribe the user to the lists that have been specified. There a few options to give you full control over how your users are subscribed.
 
