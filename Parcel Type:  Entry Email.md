@@ -2,8 +2,21 @@
 
 The Entry Email parcel type can send emails when entries are created, updated, deleted, and more. You can also specify HTML and plain text templates, along with sending the email with any service. Entry Email parcels are very powerful and can be configured in *a lot* ways.
 
-1. [Settings](#settings)
-2. [Variables](#variables)
+2. [Events](#events)
+2. [Settings](#settings)
+3. [Variables](#variables)
+
+---
+
+### Events
+
+The following events are used in this parcel type:
+
+- entries.onSaveEntry
+- entries.onDeleteEntry
+- entryRevisions.onSaveDraft
+- entryRevisions.onPublishDraft
+- entryRevisions.onDeleteDraft
 
 ---
 
