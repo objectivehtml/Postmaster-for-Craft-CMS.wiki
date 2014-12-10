@@ -25,7 +25,7 @@ Before you can use your classes in Postmaster you must register them.
 	// One parcel type at a time
 	craft()->postmaster->registerParcelType('Craft\FooParcelType');
 
-### ParcelType API
+## ParcelType API
 
 `ParcelTypes` allow you to create different types of parcels that do different things beyond the default. These parcels can fire at anytime and can perform any arbitrary code you need. The great thing about creating your own `ParcelType` compared to rolling your own solution is that that you inherent all the services provided by Postmaster. For instances, you can can create your own interface, settings, and event binding logic, then pass all that to whatever service the user chooses. It's extremely fast to create custom notifications using `ParcelTypes`.
 
