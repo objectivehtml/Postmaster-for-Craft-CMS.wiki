@@ -113,39 +113,52 @@ Postmaster allows developers to extend the core classes within their own plugins
 
 	class MyService extends BaseService {
 
+		// Your service's name
 		public $name = 'My Service';
 
+		// Your service's camelCased unique id
 		public $id = 'myService';
 
+		// Send the Postmaster_TransportModel
 		public function send(Postmaster_TransportModel $model)
 		{
+			// Create a new TransportResponse object
 			$response = new TransportResponse($model);
 
+			// Try to perform the send request and catch the errors if it fails			
 			try
 			{
+				// Create a new Guzzle Http client
 				$client = new Client();
 				
-				$request = $client->post($this->settings->url, array(), $this->settings->postVars);
+				// Create a new post request with t
+				$request = $client->post('some url', array(), array('somePostVar' => 'some data'));
 
+				// Send the request
 				$request->send();
 
 			}
 			catch(\Exception $e)
 			{
+				// Add the exception error to the TransportResponse object
 				$response->addError($e->getMessage());
+				// Set the response success property to false to note it failed
 				$response->setSuccess(false);
 			}
 
+			// You must always return the TransportResponse object
 			return $response;
 		}
 
+		// Get the settings input html
 		public function getInputHtml(Array $data = array())
 		{
 			return $this->craft()->templates->render('myplugin/myservice/settings', $data);
 		}
 
+		// Get the settings model class name
 		public function getSettingsModelClassName()
 		{
-			return '\Craft\MyPlugin_MyServiceModel';
+			return '\Craft\MyPlugin_MyServiceSettingsModel';
 		}
 	}
