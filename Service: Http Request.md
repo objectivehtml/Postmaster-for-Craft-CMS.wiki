@@ -6,6 +6,14 @@ The Http Reqest service will send HTTP requests to a specified url. You can choo
 
 The url to send each request.
 
+**Action**
+
+This is the method used to send the request.
+
+**HTTP Headers**
+
+Enter the names and values of the headers to be sent with the request.
+
 **Request Variables**
 
 Enter the names and values of variables to be sent with the request.
