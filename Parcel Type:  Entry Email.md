@@ -68,7 +68,7 @@ What extra conditionals should be used to validate this parcel? Return `false` i
 
 ---
 
-### Dynamic Variables
+### Variables
 
 All the fields in the parcel can be static or dynamic. Each field is parsed with Twig. The tags that are available is obviously determined by your `EntryModel` and how you have your sections setup. Each `ParcelType` setting is parsed with the `entry` variable. Then once the `ParcelType` settings are parsed, the `Service` settings are parsed with `entry` and `settings` variables. The `settings` variable is the `ParcelType` settings that were just parsed. The `Service` is whatever service you chose to send the parcel. So to be clear, all settings will be parsed and can contain dynamic fields.
 
