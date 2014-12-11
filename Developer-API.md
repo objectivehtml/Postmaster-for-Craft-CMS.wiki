@@ -7,7 +7,7 @@ Developers can take complete control of Postmaster and harness the power of its 
 
 ### Registering Classes
 
-Postmaster allows developers to extend the core classes within their own plugins. When Postmaster is updated, your classes will never be overwritten. Before you can use your new classes in Postmaster you must register them so they will be recognized in the control panel. Once you register your classes, they will be available for immediate use. It's best practice to register your classes in the `MyFooPlugin::init()` method. You must bind your classes after `postmaster.init` event as fired to ensure Postmaster is properly loaded.
+Postmaster allows developers to extend the core classes within their own plugins. When Postmaster is updated, your classes will never be overwritten. Before you can use your new classes in Postmaster you must register them so they will be recognized in the control panel. Once you register your classes, they will be available for immediate use. It's best practice to register your classes in the `MyFooPlugin::init()` method after the `postmaster.onInit` callback has been triggered.
 
 	public function init()
 	{
