@@ -10,7 +10,7 @@ The easiest option is to setup a CRON job that sends an HTTP request at frequent
 
 Anytime a request is sent that URL Postmaster will check to see if any items in the queue need to be sent. If there are no items in the queue that need to be sent, nothing will happen.
 
-**Queue Service API**
+**Queue API**
 
 If you need to programmatically trigger the queue you can do so using the following method:
 
