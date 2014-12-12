@@ -1,6 +1,6 @@
 ### Overview
 
-Postmaster has the ability to send parcels in the future. Once your parcel(s) is configured to send messages in the future, you are going to need to send them. Postmaster makes sending items from the queue at the right time real easy. There are two ways to it:
+Postmaster has the ability to send anything in the future. For example, once your parcel(s) is configured to send messages in the future, you are going to need to send them. Postmaster makes sending items from the queue at the right time real easy. There are two ways to it:
 
 **CRON Job**
 
