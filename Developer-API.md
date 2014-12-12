@@ -108,7 +108,6 @@ Postmaster allows developers to extend the core classes within their own plugins
 
 	use Craft\Postmaster_TransportModel;
 	use Craft\Plugins\Postmaster\Components\BaseService;
-	use Craft\Plugins\Postmaster\Responses\TransportResponse;
 	use \Guzzle\Http\Client;
 
 	class MyService extends BaseService {
@@ -134,10 +133,12 @@ Postmaster allows developers to extend the core classes within their own plugins
 				// Send the request
 				$request->send();
 
+				// Send a successful response (default response code is 200)
 				return $this->success($model);
 			}
 			catch(\Exception $e)
 			{
+				// Send a failed response (default response code is 400)
 				return $this->failed($model, 400, array($e->getMessage());
 			}
 		}
