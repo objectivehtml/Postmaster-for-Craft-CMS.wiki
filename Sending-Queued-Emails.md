@@ -1,10 +1,10 @@
 ### Overview
 
-Postmaster has the ability to send parcels in the future. Once you have your parcels configured to send in the future and items are in the queue, you are going to need to send them. Postmaster makes sending items from the queue at the right time real easy. There are two ways to it:
+Postmaster has the ability to send parcels in the future. Once your parcel(s) is configured to send messages in the future, you are going to need to send them. Postmaster makes sending items from the queue at the right time real easy. There are two ways to it:
 
 **CRON Job**
 
-The easiest option is to setup a CRON job that sends an HTTP request to the following queue:
+The easiest option is to setup a CRON job that sends an HTTP request at frequent interval. For active queues, you may need to send a request every 5 minutes. Other sites with low traffic may only need to do so once an hour. The interval at which you ping queue is completely up to you.
 
 `//yoursite.com/postmaster/queue/marshal`
 
