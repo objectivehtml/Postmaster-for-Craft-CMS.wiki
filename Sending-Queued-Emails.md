@@ -19,3 +19,5 @@ If you need to programmatically trigger the queue you can do so using the follow
 If you need to send an item to the queue you can do so using the following method:
 
 `craft()->postmaster->sendToQueue($transportModel)`
+
+*Note, you must pass a `Postmaster_TransportModel` object to the `sendToQueue()` method.*
