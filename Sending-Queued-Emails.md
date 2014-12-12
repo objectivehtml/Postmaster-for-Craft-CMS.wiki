@@ -4,7 +4,7 @@ Postmaster has the ability to send parcels in the future. Once your parcel(s) is
 
 **CRON Job**
 
-The easiest option is to setup a CRON job that sends an HTTP request at frequent interval. For active queues, you may need to send a request every 5 minutes. Other sites with low traffic may only need to do so once an hour. The interval at which you ping queue is completely up to you.
+The easiest option is to setup a CRON job that sends an HTTP request at a frequent interval. For active queues, you may need to send a request every 5 minutes. Other sites with low traffic may only need to do so once an hour. The interval at which you ping the queue is completely up to you.
 
 `//yoursite.com/postmaster/queue/marshal`
 
