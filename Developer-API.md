@@ -122,9 +122,6 @@ Postmaster allows developers to extend the core classes within their own plugins
 		// Send the Postmaster_TransportModel
 		public function send(Postmaster_TransportModel $model)
 		{
-			// Create a new TransportResponse object
-			$response = new TransportResponse($model);
-
 			// Try to perform the send request and catch the errors if it fails			
 			try
 			{
@@ -137,17 +134,12 @@ Postmaster allows developers to extend the core classes within their own plugins
 				// Send the request
 				$request->send();
 
+				return $this->success($model);
 			}
 			catch(\Exception $e)
 			{
-				// Add the exception error to the TransportResponse object
-				$response->addError($e->getMessage());
-				// Set the response success property to false to note it failed
-				$response->setSuccess(false);
+				return $this->failed($model, 400, array($e->getMessage());
 			}
-
-			// You must always return the TransportResponse object
-			return $response;
 		}
 
 		// Get the settings input html
