@@ -16,7 +16,7 @@ If you need to programmatically trigger the queue you can do so using the follow
 
 `craft()->postmaster_queue->marshal()`
 
-If you need to send an item to the queue you can do so using the following method:
+Queues are limited to parcels. Developers can make use of this programmatically using the following method:
 
 `craft()->postmaster->sendToQueue($transportModel)`
 
