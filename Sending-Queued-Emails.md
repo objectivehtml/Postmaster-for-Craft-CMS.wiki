@@ -12,6 +12,6 @@ Anytime a request is sent that URL Postmaster will check to see if any items in 
 
 **Queue Service API**
 
-If you need to programmatically trigger the queue, you can do so with the following method:
+If you need to programmatically trigger the queue you can do so with the following method:
 
 `craft()->postmaster_queue->marshal()`
