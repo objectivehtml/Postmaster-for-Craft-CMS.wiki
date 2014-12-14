@@ -4,7 +4,7 @@ A parcel is a way for users to schedule content to be sent when events in Craft 
 
 ### What is a Parcel Type?
 
-A parcel type fundamentally changes each parcel but it's basic job is to determine if a parcel should sent. Each parcel type can provide unique parsing routines, events, and custom validation rules to determine if parcels should be sent. A parcel type can have it's own unique settings fields and UI. Developers can create their own parcel types to do custom things that fall outside the scope of what is inherently provided by Postmaster.
+A parcel type fundamentally changes each parcel but its basic job is to determine if a parcel should sent. Each parcel type can provide unique parsing routines, events, and custom validation rules to determine if parcels should be sent. A parcel type can have its own unique settings fields and UI. Developers can create their own parcel types to do custom things that fall outside the scope of what is inherently provided by Postmaster.
 
 ### What is a Parcel Schedule?
 
