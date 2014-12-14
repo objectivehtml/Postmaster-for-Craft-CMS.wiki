@@ -20,22 +20,22 @@ To attempt to send only a single notification use the following url:
 
 *If you want to only send a single replace, replace the url in the crontab with one you need to send.*
 
-Send a request to attempt to send all notifications every 5 minutes:
+Attempt to send all notifications every 5 minutes:
 
 `*/5 * * * * curl http://yoursite.com/postmaster/notifications/marshal`
 
-Send a request to attempt to send all notifications every hour:
+Attempt to send all notifications every hour:
 
 `0 * * * * curl http://yoursite.com/postmaster/notifications/marshal`
 
-Send a request to attempt to send all notifications every day at noon:
+attempt to send all notifications every day at noon:
 
 `0 12 * * * curl http://yoursite.com/postmaster/notifications/marshal`
 
-Send a request to attempt to send all notifications every Sunday at noon:
+Attempt to send all notifications every Sunday at noon:
 
 `0 12 * * 0 curl http://yoursite.com/postmaster/notifications/marshal`
 
-Send a request to attempt to send all notifications on the 1st and 15th of every month at noon:
+Attempt to send all notifications on the 1st and 15th of every month at noon:
 
 `0 12 1,15 * * curl http://yoursite.com/postmaster/notifications/marshal`
