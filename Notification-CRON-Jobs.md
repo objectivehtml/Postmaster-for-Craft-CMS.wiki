@@ -16,7 +16,7 @@ To attempt to send only a single notification use the following url:
 
 *Obviously replace `{{ id }}` with the actual notification id you want to send.*
 
-** Crontab **
+**Crontab**
 
 *If you want to only send a single replace, replace the url in the crontab with one you need to send.*
 
