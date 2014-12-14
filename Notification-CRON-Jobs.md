@@ -18,7 +18,7 @@ To attempt to send only a single notification use the following url:
 
 **Crontab**
 
-This section is meant to help you setup the crontabs on your server but assumes you have knowledge of setting up crontabs and command line access (if needed). If you want to only send a single replace, replace the url in the crontab with one you need to send. Since cron jobs are at the system level, they are outside the official support of Postmaster. This guide should help you get started.
+This section is meant to help you setup the crontabs on your server but assumes you have knowledge of setting up crontabs and command line access (if needed). If you want to only send a single replace, replace the url in the crontab with one you need to send. Since cron jobs are at the system level and systems vary dramatically, configuring cron jobs to your specific environment is outside the official support of Postmaster. This guide should help you get started.
 
 Attempt to send all notifications every 5 minutes:
 
