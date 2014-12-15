@@ -13,4 +13,4 @@ The date the parcel or notification was last sent. If no parcel or notification 
     {% endif %}
 
     {{ lastSent }}
-    {{ lastSent->format('Y-m-d H:i:s') }}
+    {{ lastSent.format('Y-m-d H:i:s') }}
