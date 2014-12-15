@@ -1,6 +1,6 @@
 ### Overview
 
-The Mailchimp service allows you to create and send email campaigns or subscribe users to lists. This service can be configured to perform either action. Each action has it's own set of settings and can be configured to your needs.
+The Mailchimp service allows you to create and send email campaigns or subscribe users to lists. This service can be configured to perform either action. Each action has its own set of settings and can be configured to your needs.
 
 1. [Create and Send Campaign](#user-content-create-and-send-campaign)
 2. [Subscribe to Lists](#subscribe-to-lists)
