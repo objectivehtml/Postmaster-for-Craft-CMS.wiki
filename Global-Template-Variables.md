@@ -8,7 +8,7 @@ The date the parcel or notification was last sent. If no parcel or notification 
 
 [https://github.com/briannesbitt/Carbon](https://github.com/briannesbitt/Carbon)
 
-    {% if lastSent%}
+    {% if lastSent %}
         Do something if has sent...
     {% endif %}
 
