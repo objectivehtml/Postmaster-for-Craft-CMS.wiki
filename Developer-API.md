@@ -155,7 +155,7 @@ Postmaster allows developers to extend the core classes within their own plugins
 
         public function onBeforeSend(Postmaster_TransportModel $model)
         {
-            // Do something before the parcel is sent, like sent the Postmaster_TransportModel
+            // Do something before the parcel is sent, like set the Postmaster_TransportModel
             // send date for the future. If the sendDate is in the future, the parcel will be
             // send to the queue. The big difference between this and the shouldSend() method
             // is this method is the last chance to prevent the parcel from being sent, or
@@ -268,7 +268,7 @@ Postmaster allows developers to extend the core classes within their own plugins
 
         public function onBeforeSend(Postmaster_TransportModel $model)
         {
-            // Do something before the notification is sent, like sent the Postmaster_TransportModel
+            // Do something before the notification is sent, like set the Postmaster_TransportModel
             // send date for the future. The big difference between this and the shouldSend() method
             // is this method is the last chance to prevent the notification from being sent, or
             // you can set sendDate to a date in the future.
