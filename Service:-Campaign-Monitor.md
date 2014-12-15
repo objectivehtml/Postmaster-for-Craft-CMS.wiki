@@ -8,7 +8,7 @@ This service allows you to use Campaign Monitor to create and send email campaig
 
 ---
 
-### Create and Send Campaign
+## Create and Send Campaign
 
 **Campaign Name**
 
@@ -22,7 +22,7 @@ Enter the email address of the user to receive the confirmation email that the c
 
 Enter any segment id you wish to use for your campaign. If you do not enter any segment id's this field will be ignored.
 
-### Subscribe to Lists
+## Subscribe to Lists
 
 **Subscriber Name**
 
