@@ -24,4 +24,4 @@ Any additional variables made available to the email templates.
     {{ emailModel.body }}
     {{ emailModel.htmlBody }}
 
-* Note, these are just a few of the variables available. Refer to the Craft documentation for more information on these models.*
+*Note, these are just a few of the variables available. Refer to the Craft documentation for more information on these models.*
