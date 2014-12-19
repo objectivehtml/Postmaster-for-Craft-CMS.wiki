@@ -406,3 +406,24 @@ The `onActionSend` event has one parameter, which is `response` and is the `Post
     {
 
     });
+
+#### Notification Events
+
+**onBeforeSend**
+
+The `onBeforeSend` event has one parameter, which is `transport` and is the `Postmaster_TransportModel` instance used to transport the data from the notification to the service (where it will be sent).
+
+    craft()->postmaster_notifications->on('beforeSend', function(Event $event)
+    {
+        // To prevent the email from sending set performAction to false
+        // $event->performAction = false;
+    });
+
+**onActionSend**
+
+The `onActionSend` event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the notification that was just sent..
+
+    craft()->postmaster_notifications->on('afterSend', function(Event $event)
+    {
+
+    });
