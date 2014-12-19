@@ -3,10 +3,11 @@
 Developers can take complete control of Postmaster and harness the power of its underlying API's. The following are the API's current available to developers.
 
 1. [ParcelType API](#parceltype-api)
-3. [ParcelSchedule API](#parcelschedule-api)
-2. [NotificationType API](#notificationtype-api)
-3. [NotificationSchedule API](#notificationschedule-api)
-3. [Service API](#service-api)
+2. [ParcelSchedule API](#parcelschedule-api)
+3. [NotificationType API](#notificationtype-api)
+4. [NotificationSchedule API](#notificationschedule-api)
+5. [Service API](#service-api)
+6. [Events](#events) 
 
 ### Registering Classes
 
@@ -380,3 +381,28 @@ Postmaster allows developers to extend the core classes within their own plugins
 			return '\Craft\MyPlugin_MyServiceSettingsModel';
 		}
 	}
+
+## Events
+
+In addition to extending core classes, Postmaster calls a few events for developers to take control over parcels and notifications. You can use these events in the same way native Craft events are handled.
+
+#### Parcel Events
+
+**onBeforeSend**
+
+The `onBeforeSend` event has one parameter, which is `transport` and is the `Postmaster_TransportModel` instance used to transport the data from the parcel to the service (where it will be sent).
+
+    craft()->postmaster_parcels->on('beforeSend', function(Event $event)
+    {
+        // To prevent the email from sending set performAction to false
+        // $event->performAction = false;
+    });
+
+**onActionSend**
+
+The `onActionSend` event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the parcel that was just sent..
+
+    craft()->postmaster_parcels->on('afterSend', function(Event $event)
+    {
+
+    });
