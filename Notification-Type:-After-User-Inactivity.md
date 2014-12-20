@@ -34,3 +34,9 @@ strtotime() function should work here.
 **Force a password reset on next login?**
 
 Set whether or not the user should be forced to reset their password after the elapsed time. If this setting is set to true, the user will be forced to reset their password after the elapsed time.
+
+--- Variables
+
+**user**
+
+This variable will be the inactive user you are attempting to notify. This variable contains an `UserModel`, so any kind of parsing you would normally do with a `UserModel` will work here too.
