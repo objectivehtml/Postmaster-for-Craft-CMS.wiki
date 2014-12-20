@@ -16,6 +16,14 @@ Select the type of user accounts you want to include in your notification.
 
 ---
 
+#### Login Inactivity
+
+**Elapsed time since last login**
+
+Enter a relative time stamp like "-1 week", or "-1 month". This will be calculated from the current time to get the users that have logged in during that time. Any value supported by the strtotime() function should work here.
+
+---
+
 #### Change Password
 
 **Elapsed time since last password change**
@@ -26,11 +34,3 @@ strtotime() function should work here.
 **Force a password reset on next login?**
 
 Set whether or not the user should be forced to reset their password after the elapsed time. If this setting is set to true, the user will be forced to reset their password after the elapsed time.
-
----
-
-#### Login Inactivity
-
-**Elapsed time since last login**
-
-Enter a relative time stamp like "-1 week", or "-1 month". This will be calculated from the current time to get the users that have logged in during that time. Any value supported by the strtotime() function should work here.
