@@ -420,7 +420,7 @@ The `onSendComplete` event is triggered after a parcel has been sent and all the
 
 The `onSendFailed` event is triggered after a parcel has failed to send. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the parcel that was just sent.
 
-    craft()->postmaster_parcels->on('sendComplete', function(Event $event)
+    craft()->postmaster_parcels->on('sendFailed', function(Event $event)
     {
 
     });
@@ -459,7 +459,7 @@ The `onSendComplete` event is triggered after a notification has been sent and a
 
 The `onSendFailed` event is triggered after a notification has failed to send. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the notification that was just sent.
 
-    craft()->postmaster_notifications->on('sendComplete', function(Event $event)
+    craft()->postmaster_notifications->on('sendFailed', function(Event $event)
     {
 
     });
