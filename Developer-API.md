@@ -390,7 +390,7 @@ In addition to extending core classes, Postmaster calls a few events for develop
 
 **onBeforeSend**
 
-The `onBeforeSend` event has one parameter, which is `transport` and is the `Postmaster_TransportModel` instance used to transport the data from the parcel to the service (where it will be sent).
+The `onBeforeSend` event is triggered before a parcel is sent. The event has one parameter, which is `transport` and is the `Postmaster_TransportModel` instance used to transport the data from the parcel to the service (where it will be sent).
 
     craft()->postmaster_parcels->on('beforeSend', function(Event $event)
     {
@@ -398,11 +398,29 @@ The `onBeforeSend` event has one parameter, which is `transport` and is the `Pos
         // $event->performAction = false;
     });
 
-**onActionSend**
+**onAfterSend**
 
-The `onActionSend` event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the parcel that was just sent..
+The `onAfterSend` event is triggered after a parcel is sent. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the parcel that was just sent..
 
     craft()->postmaster_parcels->on('afterSend', function(Event $event)
+    {
+
+    });
+
+**onSendComplete**
+
+The `onSendComplete` event is triggered after a parcel has been sent and all the records have been made in the db marking the transaction *complete*. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the parcel that was just sent.
+
+    craft()->postmaster_notifications->on('sendComplete', function(Event $event)
+    {
+
+    });
+
+**onSendFailed**
+
+The `onSendFailed` event is triggered after a parcel has failed to send. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the parcel that was just sent.
+
+    craft()->postmaster_notifications->on('sendComplete', function(Event $event)
     {
 
     });
@@ -411,7 +429,7 @@ The `onActionSend` event has one parameter, which is `response` and is the `Post
 
 **onBeforeSend**
 
-The `onBeforeSend` event has one parameter, which is `transport` and is the `Postmaster_TransportModel` instance used to transport the data from the notification to the service (where it will be sent).
+The `onBeforeSend` event is triggered before a notification is sent. The event has one parameter, which is `transport` and is the `Postmaster_TransportModel` instance used to transport the data from the notification to the service (where it will be sent).
 
     craft()->postmaster_notifications->on('beforeSend', function(Event $event)
     {
@@ -419,11 +437,29 @@ The `onBeforeSend` event has one parameter, which is `transport` and is the `Pos
         // $event->performAction = false;
     });
 
-**onActionSend**
+**onAfterSend**
 
-The `onActionSend` event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the notification that was just sent..
+The `onAfterSend` event is triggered after a notification is sent. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the notification that was just sent.
 
     craft()->postmaster_notifications->on('afterSend', function(Event $event)
+    {
+
+    });
+
+**onSendComplete**
+
+The `onSendComplete` event is triggered after a notification has been sent and all the records have been made in the db marking the transaction *complete*. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the notification that was just sent.
+
+    craft()->postmaster_notifications->on('sendComplete', function(Event $event)
+    {
+
+    });
+
+**onSendFailed**
+
+The `onSendFailed` event is triggered after a notification has failed to send. The event has one parameter, which is `response` and is the `Postmaster_TransportResponseModel` instance that contains information from the service about the notification that was just sent.
+
+    craft()->postmaster_notifications->on('sendComplete', function(Event $event)
     {
 
     });
