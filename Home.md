@@ -21,12 +21,13 @@ Postmaster for Craft CMS is a plugin that makes communicating with users and oth
 13. Send parcels in the future at any time you need
 14. Send login reminders for users who have been inactive for a specific amount of time
 15. Send change password reminders and force users to change their passwords after a specific amount of time
-16. Go beyond email and send GET, POST, PUT, and DELETE requests with the Http Request Service
-17. Easily override system emails with your own content and service
-18. Ideal for clients, designers, and developers
-19. Robust developer API's for custom solutions
-20. Quick and easy setup with reliable functionality
-21. No PHP or scripting knowledge required*
+17. Send notifications after entries expire
+18. Go beyond email and send GET, POST, PUT, and DELETE requests with the Http Request Service
+19. Easily override system emails with your own content and service
+20. Ideal for clients, designers, and developers
+21. Robust developer API's for custom solutions
+22. Quick and easy setup with reliable functionality
+23. No PHP or scripting knowledge required*
 
 *Not required for the default functionality. Advanced use cases may require using the API and advanced knowledge of PHP.*
 
