@@ -35,7 +35,9 @@ strtotime() function should work here.
 
 Set whether or not the user should be forced to reset their password after the elapsed time. If this setting is set to true, the user will be forced to reset their password after the elapsed time.
 
---- Variables
+--- 
+
+### Variables
 
 **user**
 
