@@ -14,6 +14,8 @@ Select the type of user accounts you want to include in your notification.
 
 Select the type of user accounts you want to include in your notification.
 
+---
+
 #### Change Password
 
 **Elapsed time since last password change**
@@ -24,6 +26,8 @@ strtotime() function should work here.
 **Force a password reset on next login?**
 
 Set whether or not the user should be forced to reset their password after the elapsed time. If this setting is set to true, the user will be forced to reset their password after the elapsed time.
+
+---
 
 #### Login Inactivity
 
