@@ -11,3 +11,9 @@ Enter a relative timestamp like "-1 week", or "-1 month". This will be calculate
 **Send Total**
 
 Enter the amount of time a notification should be sent for each expired entry. If no value is entered, a message will sent for each expired entry every time the notification is triggered. If you use the default value of 1, then each expired entry will only receive 1 notification.
+
+### Variables
+
+**entry**
+
+In addition to the global variables, you have access to the `entry` variable that is expired. This variable contains `EntryModel` instance, so it will parse like any other entry would.
