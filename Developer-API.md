@@ -17,6 +17,12 @@ Postmaster allows developers to extend the core classes within their own plugins
 	{
 		craft()->on('postmaster.init', function(Event $event)
 		{
+			// First require your class if it's not autoloaded by PHP
+			// Obviously if you are loading multiple files that aren't auto-loaded,
+			// you need to require all them, not just one.
+
+			require_once('YourFileName.php');
+
 			// Register multiple parcels types at once
 			craft()->postmaster->registerParcelTypes(array(
 			    'Craft\FooParcelType',
