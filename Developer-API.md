@@ -59,18 +59,25 @@ Postmaster allows developers to extend the core classes within their own plugins
 
 `ParcelTypes` allow you to create different types of parcels that do different things beyond the default. These parcels can fire at anytime and can perform any arbitrary code you need. The great thing about creating your own `ParcelType` compared to rolling your own solution is that that you inherent all the services provided by Postmaster. For instances, you can can create your own interface, settings, and event binding logic, then pass all that to whatever service the user chooses. It's extremely fast to create custom notifications using `ParcelTypes`.
 
-	<?php
+		<?php
 	namespace Craft;
 
+	use Craft\Craft;
 	use Craft\Plugins\Postmaster\Components\BaseParcelType;
 
 	class MyParcelType extends BaseParcelType {
 		
 		// The name of your service and how it will appear in the app
-		public $name = 'My Parcel Type';
+		public function getName()
+		{
+			return Craft::t('My Parcel Type');
+		}
 
 		// A unique camelCased string used programmatically in the app
-		public $id = 'myParcelType';
+		public function getName()
+		{
+			return 'myParcelType';
+		}
 
 		// Do something at the start
 		public function init()
@@ -138,62 +145,69 @@ Postmaster allows developers to extend the core classes within their own plugins
 
 `ParcelSchedule`'s' allow you to create your own logic for when to send parcels. Before a parcel is sent, it is passed to the `ParcelSchedule` where it will determine when the parcel should be sent. The `ParcelSchedule` class is responsible for setting the `sendDate` property on the `Postmaster_TransportModel`. `ParcelSchedule` and `NotificationSchedule` are pretty much the same thing, except only `ParcelSchedule` classes will appear in the Parcels section in the control panel.
 
-    <?php
-    namespace Craft;
+	<?php
+	namespace Craft;
 
-    use Carbon\Carbon;
-    use Craft\Plugins\Postmaster\Components\BaseParcelSchedule;
+	use Craft\Craft;
+	use Carbon\Carbon;
+	use Craft\Plugins\Postmaster\Components\BaseParcelSchedule;
 
-    class MyParcelSchedule extends BaseParcelSchedule {
-    	
-    	public $name = 'My Parcel Schedule';
+	class MyParcelSchedule extends BaseParcelSchedule {
+		
+		public function getName()
+		{
+			return Craft::t('My Parcel Schedule');
+		}
 
-    	public $id = 'myparcel';
+		public function getId()
+		{
+			return 'myparcel';
+		}
 
-        public function shouldSend($lastSent = false)
-        {
-            // If $lastSent is false, then this parcel has not been sent yet.
-            // If the parcel has been sent, $lastSent will be a Carbon\Carbon
-            // object. This method is triggered before the onBeforeSend() method.
+	    public function shouldSend($lastSent = false)
+	    {
+	        // If $lastSent is false, then this parcel has not been sent yet.
+	        // If the parcel has been sent, $lastSent will be a Carbon\Carbon
+	        // object. This method is triggered before the onBeforeSend() method.
 
-            // If your return false, the parcel will not be send.
-            return true;
-        }
+	        // If your return false, the parcel will not be send.
+	        return true;
+	    }
 
-        public function onBeforeSend(Postmaster_TransportModel $model)
-        {
-            // Do something before the parcel is sent, like set the Postmaster_TransportModel
-            // send date for the future. If the sendDate is in the future, the parcel will be
-            // send to the queue. The big difference between this and the shouldSend() method
-            // is this method is the last chance to prevent the parcel from being sent, or
-            // you can send it in the future.
+	    public function onBeforeSend(Postmaster_TransportModel $model)
+	    {
+	        // Do something before the parcel is sent, like set the Postmaster_TransportModel
+	        // send date for the future. If the sendDate is in the future, the parcel will be
+	        // send to the queue. The big difference between this and the shouldSend() method
+	        // is this method is the last chance to prevent the parcel from being sent, or
+	        // you can send it in the future.
 
-            // You must pass a Carbon\Carbon object to the setSendDate method
-            // $model->setSendDate(Carbon::parse('01/01/2015 02:30:00'));
+	        // You must pass a Carbon\Carbon object to the setSendDate method
+	        // $model->setSendDate(Carbon::parse('01/01/2015 02:30:00'));
 
-            // Return false if you want to prevent the parcel from sending.
-            // If your do return false, the sendDate will be ignored entirely.
-            // return false;
+	        // Return false if you want to prevent the parcel from sending.
+	        // If your do return false, the sendDate will be ignored entirely.
+	        // return false;
 
-            return true;
-        }
+	        return true;
+	    }
 
-        public function onAfterSend(Postmaster_TransportResponseModel $model)
-        {
-            // Do something after the parcel is sent, like alter the Postmaster_TransportResponseModel
-            // This model doesn't need to return anything.
-        }
+	    public function onAfterSend(Postmaster_TransportResponseModel $model)
+	    {
+	        // Do something after the parcel is sent, like alter the Postmaster_TransportResponseModel
+	        // This model doesn't need to return anything.
+	    }
 
-    	public function getInputHtml(Array $data = array())
-    	{
-    		return $this->craft()->templates->render('myplugin/parcel_schedules/my_parcel/settings', $data);	
-    	}
+		public function getInputHtml(Array $data = array())
+		{
+			return $this->craft()->templates->render('myplugin/parcel_schedules/my_parcel/settings', $data);	
+		}
 
-    	public function getSettingsModelClassName()
-    	{
-    		return '\Craft\MyPlugin_MyParcelScheduleSettingsModel';
-    	}
-    }
+		public function getSettingsModelClassName()
+		{
+			return '\Craft\MyPlugin_MyParcelScheduleSettingsModel';
+		}
+	}
 
 ## NotificationType API
 
@@ -202,13 +216,20 @@ Postmaster allows developers to extend the core classes within their own plugins
 	<?php
 	namespace Craft;
 
+	use Craft\Craft;
 	use Craft\Plugins\Postmaster\Components\BaseNotificationType;
 
 	class MyNotificationNotificationType extends BaseNotificationType {
 		
-		public $name = 'My Notification';
+		public function getName()
+		{
+			return Craft::t('My Notification');
+		}
 
-		public $id = 'default';
+		public function getId()
+		{
+			return 'default';
+		}
 
 		public function parse(Array $data = array())
 		{
@@ -251,72 +272,80 @@ Postmaster allows developers to extend the core classes within their own plugins
 
 `NotificationSchedule`'s' allow you to create your own logic for when to send notifications. Before a notification is sent, it is passed to the `NotificationSchedule` where it will determine when the notification should be sent. The `NotificationSchedule` class is responsible for setting the `sendDate` property on the `Postmaster_TransportModel` and preventing notifications from being sent unnecessarily. `NotificationSchedule` and `ParcelSchedule` are pretty much the same thing, except only `NotificationSchedule` classes will appear in the Notifications section in the control panel.
 
-    <?php
-    namespace Craft;
+	<?php
+	namespace Craft;
 
-    use Carbon\Carbon;
-    use Craft\Plugins\Postmaster\Components\BaseNotificationSchedule;
+	use Craft\Craft;
+	use Carbon\Carbon;
+	use Craft\Plugins\Postmaster\Components\BaseNotificationSchedule;
 
-    class MyNotificationSchedule extends BaseNotificationSchedule {
-        
-        public $name = 'My Notification Schedule';
+	class MyNotificationSchedule extends BaseNotificationSchedule {
+	    
+	    public function getName()
+	    {
+	    	return Craft::ti('My Notification Schedule');
+	    }
 
-        public $id = 'mynotification';
+	    public function getId()
+	    {
+	    	return 'mynotification';
+	    }
 
-        public function shouldSend($lastSent = false)
-        {
-            // If $lastSent is false, then this notification has not been sent yet.
-            // If the notification has been sent, $lastSent will be a Carbon\Carbon
-            // object. This method is triggered before the onBeforeSend() method.
+	    public function shouldSend($lastSent = false)
+	    {
+	        // If $lastSent is false, then this notification has not been sent yet.
+	        // If the notification has been sent, $lastSent will be a Carbon\Carbon
+	        // object. This method is triggered before the onBeforeSend() method.
 
-            // If your return false, the notification will not be send.
-            return true;
-        }
+	        // If your return false, the notification will not be send.
+	        return true;
+	    }
 
-        public function onBeforeSend(Postmaster_TransportModel $model)
-        {
-            // Do something before the notification is sent, like set the Postmaster_TransportModel
-            // send date for the future. The big difference between this and the shouldSend() method
-            // is this method is the last chance to prevent the notification from being sent, or
-            // you can set sendDate to a date in the future.
+	    public function onBeforeSend(Postmaster_TransportModel $model)
+	    {
+	        // Do something before the notification is sent, like set the Postmaster_TransportModel
+	        // send date for the future. The big difference between this and the shouldSend() method
+	        // is this method is the last chance to prevent the notification from being sent, or
+	        // you can set sendDate to a date in the future.
 
-            // You must pass a Carbon\Carbon object to the setSendDate method
-            // $model->setSendDate(Carbon::parse('01/01/2015 02:30:00'));
+	        // You must pass a Carbon\Carbon object to the setSendDate method
+	        // $model->setSendDate(Carbon::parse('01/01/2015 02:30:00'));
 
-            // Return false if you want to prevent the notification from sending.
-            // If your do return false, the sendDate will be ignored entirely.
-            // return false;
+	        // Return false if you want to prevent the notification from sending.
+	        // If your do return false, the sendDate will be ignored entirely.
+	        // return false;
 
-            return true;
-        }
+	        return true;
+	    }
 
-        public function onAfterSend(Postmaster_TransportResponseModel $model)
-        {
-            // Do something after the notification is sent, like alter the Postmaster_TransportResponseModel
-            // This model doesn't need to return anything.
+	    public function onAfterSend(Postmaster_TransportResponseModel $model)
+	    {
+	        // Do something after the notification is sent, like alter the Postmaster_TransportResponseModel
+	        // This model doesn't need to return anything.
 
-            return;
-        }
+	        return;
+	    }
 
-        public function getInputHtml(Array $data = array())
-        {
-            return $this->craft()->templates->render('myplugin/notification_schedules/my_notification/settings', $data); 
-        }
+	    public function getInputHtml(Array $data = array())
+	    {
+	        return $this->craft()->templates->render('myplugin/notification_schedules/my_notification/settings', $data); 
+	    }
 
-        public function getSettingsModelClassName()
-        {
-            return '\Craft\MyPlugin_MyNotificationScheduleSettingsModel';
-        }
-    }
+	    public function getSettingsModelClassName()
+	    {
+	        return '\Craft\MyPlugin_MyNotificationScheduleSettingsModel';
+	    }
+	}
 
 
 ## Service API
 
 `Services` are the classes that actually facilitate the sending of requests. The Services API allows developers to perform arbitrary logic to send a message with any service.
 
-	<?php
+		<?php
 	namespace Craft;
 
+	use Craft\Craft;
 	use Craft\Postmaster_TransportModel;
 	use Craft\Plugins\Postmaster\Components\BaseService;
 	use \Guzzle\Http\Client;
@@ -324,10 +353,16 @@ Postmaster allows developers to extend the core classes within their own plugins
 	class MyService extends BaseService {
 
 		// Your service's name
-		public $name = 'My Service';
+		public function getName()
+		{
+			return Craft::t('My Service');
+		}
 
 		// Your service's camelCased unique id
-		public $id = 'myService';
+		public function getId()
+		{
+			return 'myService';
+		}
 
 		// Your service can require certain types of models to be passed to it
 		// before it can send. For instance, if you have an email service, you
