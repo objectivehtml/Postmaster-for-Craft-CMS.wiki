@@ -52,6 +52,8 @@ Postmaster gives developers the ability to send emails programmatically right fr
 
 Enter a JSON in the second parameter of the `send` method to define variables to parse in your template. You can pass any variables you need and name them however you see fit.
 
+---
+
 ### Example
 
 	{% set response = craft.postmaster.send(request, {
