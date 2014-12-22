@@ -31,6 +31,10 @@ Postmaster for Craft CMS is a plugin that makes communicating with users and oth
 
 *Not required for the default functionality. Advanced use cases may require using the API and advanced knowledge of PHP.*
 
+### Craft Compatibility
+
+Postmaster required Craft CMS version 2.3 or higher.
+
 ### Support
 
 During the initial beta support may be limited, but will still be provided. For the benefit of others, if you have an bug, feature request, or question about implementation be sure to use the issues here in Github. If private support is required, you may email [support@objectivehtml.com](mailto:support@objectivehtml.com).
