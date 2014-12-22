@@ -1,6 +1,6 @@
 ### Overview
 
-This parcel type is triggered by [front-end email forms](https://github.com/objectivehtml/Postmaster-for-Craft-CMS/wiki/Frontend-Email-Form). You can use the fields in the form to define who the sender and recipient is, or you can statically define each value. Use the Extra Conditionals field if you want to setup multiple parcels for frontend email forms to parse which one would send for a specific parcel.
+This parcel type is triggered by [frontend email forms](https://github.com/objectivehtml/Postmaster-for-Craft-CMS/wiki/Frontend-Email-Form). You can use the fields in the form to define who the sender and recipient is, or you can statically define each value. Use the Extra Conditionals field if you want to setup multiple parcels for frontend email forms to parse which one would send for a specific parcel.
 
 **Extra Conditionals**
 
