@@ -83,23 +83,21 @@ Postmaster allows developers to extend the core classes within their own plugins
 		public function init()
 		{
 			// Set some stuff since we can't use "$this" in callback in PHP 5.3, super lame
-			// $settings is an instance of the model you set in the `getSettingsModelClassName()`
-			$settings = $this->settings;
-
-			// $parcel is a `Postmaster_ParcelModel` object
-			$parcel = $this->parcel;
+			$parcelType = $this
 
 			// Bind the event, this is any event (or events) you want
-			$this->craft()->on('some.event', function(Event $event) use ($settings, $parcel)
+			$this->craft()->on('some.event', function(Event $event) use ($parcelType)
 	        {
-	        	// Note, if the $settings var is an object that implements ParseInterface,
-	        	// it is then parseable. Otherwise, implement your own parsing logic.
+	        	$parcelType->parcel->parse(array(
+	        		'varName' => 'Some Value',
+	        		'varName2' => 'Some Value'
+	        	));
 
 	         	// Super simple, just create a Postmaster_TransportModel and give
 	         	// it a service, some settings, and some data for later use (by a service maybe).
 	            $obj = new Postmaster_TransportModel(array(
-	                'service' => $parcel->service,
-	                'settings' => $settings->parse($data),
+	                'service' => $parcelType->parcel->service,
+	                'settings' => $parcelType->settings,
 	                'data' => array()
 	            ));
 
