@@ -283,7 +283,7 @@ Postmaster allows developers to extend the core classes within their own plugins
 	    
 	    public function getName()
 	    {
-	    	return Craft::ti('My Notification Schedule');
+	    	return Craft::t('My Notification Schedule');
 	    }
 
 	    public function getId()
