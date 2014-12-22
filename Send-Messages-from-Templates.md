@@ -2,7 +2,7 @@
 
 Postmaster gives developers the ability to send emails programmatically right from your templates. The `craft.postmaster.send` method will create and send a new `Postmaster_TransportModel`. The `send` method accepts two methods.
 
-### Settings
+### Request
 
 	{
 		// This is unique id of the service you wish to use to send the message. By default `testing` will be used.
@@ -48,24 +48,11 @@ Postmaster gives developers the ability to send emails programmatically right fr
 		queueId: false
 	}
 
+### Variables
+
+Enter a JSON in the second parameter of the `send` method to define variables to parse in your template. You can pass any variables you need and name them however you see fit.
 
 ### Example
-
-	{% set request = {
-		settings:  {
-			toName: 'Some Name',
-			toEmail: 'toEmail@test.com',
-			fromName:  'Some Name',
-			fromEmail: 'fromEmail@test.com',
-			subject: 'Some subject here...',
-			bodyHtmlTemplate: 'emails/testHtml',
-			bodyTemplate: 'emails/testPlain',
-		},
-		service: 'testing',
-		serviceSettings: {
-		
-		}
-	} %}
 
 	{% set response = craft.postmaster.send(request, {
 		'someVar': 'Some Value',
