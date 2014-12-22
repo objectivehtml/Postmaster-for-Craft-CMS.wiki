@@ -56,6 +56,31 @@ Enter a JSON in the second parameter of the `send` method to define variables to
 
 ### Example
 
+	{% set request = {
+		service: 'mandrill',
+		serviceSettings: {
+			apiKey': 'your api key',
+			trackOpens: true,
+			trackClicks: true,
+			autoText: false,
+			stripQuery: false,
+			preserveRecipients: false
+		},
+		settings: {
+			toName: 'Some Name',
+			toEmail: test@test.com',
+			fromName: 'From Name',
+			fromEmail: 'test@test.com',
+			replyTo: 'test@test.com',
+			cc: 'test@test.com',
+			bcc: 'test@test.com',
+			subject: 'Some subject...',
+			htmlBodyTemplate: 'emails/htmlTemplate',
+			bodyTemplate: 'email/plainTemplate',
+		},
+		sendDate: '01/01/2015 12:00:00'
+	} %}
+
 	{% set response = craft.postmaster.send(request, {
 		'someVar': 'Some Value',
 		'entry': entry
