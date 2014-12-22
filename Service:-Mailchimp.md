@@ -4,6 +4,7 @@ The Mailchimp service allows you to create and send email campaigns or subscribe
 
 1. [Create and Send Campaign](#user-content-create-and-send-campaign)
 2. [Subscribe to Lists](#subscribe-to-lists)
+3. [Unsubscribe from Lists](#unsubscribe-from-lists)
 
 ---
 
@@ -64,3 +65,19 @@ Do you want to send a welcome message once the user has subscribed?
 **Profile Variables**
 
 Enter the values of the profile variables you want to assign to the subscriber.
+
+---
+
+### Unsubscribe from Lists
+
+**Delete Member**
+
+Do you want delete the member instead of unsubscribing them from the list?
+
+**Send Goodbye**
+
+Do you want send a goodbye email to users that unsubscribe?
+
+**Send Notify**
+
+Do you want send a notification email to email in the list settings to notify them a user unsubscribed?
