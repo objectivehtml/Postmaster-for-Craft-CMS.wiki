@@ -16,4 +16,4 @@ The `Postmaster_EmailFormModel` instance with all the information from the email
 
 **post**
 
-A JSON object of POST data from the form. All POST data is available.
+A JSON object of all the POST data from the form.
