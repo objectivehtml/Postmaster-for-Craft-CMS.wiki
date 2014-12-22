@@ -70,6 +70,10 @@ Enter the values of the profile variables you want to assign to the subscriber.
 
 ### Unsubscribe from Lists
 
+**Subscriber Email**
+
+Enter the email address of the subscriber. If this is left blank, the From Email field will be used.
+
 **Delete Member**
 
 Do you want delete the member instead of unsubscribing them from the list?
