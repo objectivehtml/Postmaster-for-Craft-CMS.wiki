@@ -5,6 +5,7 @@ This service allows you to use Campaign Monitor to create and send email campaig
 
 1. [Create and Send Campaign](#user-content-create-and-send-campaign)
 2. [Subscribe to Lists](#subscribe-to-lists)
+3. [Unsubscribe from Lists](#unsubscribe-from-lists)
 
 ---
 
@@ -41,3 +42,11 @@ If the user has been previously deleted or made inactive, then set this property
 **Custom Variables**
 
 Enter the names values of the custom fields you want to assign to the subscriber.
+
+---
+
+### Unsubscribe from Lists
+
+**Subscriber Email**
+
+Enter the email address of the subscriber. If this is left blank, the From Email field will be used.
