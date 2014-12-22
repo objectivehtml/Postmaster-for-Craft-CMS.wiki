@@ -22,10 +22,14 @@ Any post data used in the form is also available. `{{ post.yourFormField }}`
 
 	{% endif %}
 
+	<!-- The form action must be empty to post back to the current page -->
 	<form action="" method="post">
-
+	
+	    <!-- The form action must be set to following value -->
 	    <input type="hidden" name="action" value="postmaster/forms/send">
-	    <input type="hidden" name="redirect" value="postmaster/email-form">
+
+	    <!-- The path to redirect the user after email send -->
+	    <input type="hidden" name="redirect" value="some/path/goes/here">
 
 	    <!-- Required Field -->
 	    <p>
