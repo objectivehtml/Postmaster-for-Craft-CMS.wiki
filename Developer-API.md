@@ -59,7 +59,7 @@ Postmaster allows developers to extend the core classes within their own plugins
 
 `ParcelTypes` allow you to create different types of parcels that do different things beyond the default. These parcels can fire at anytime and can perform any arbitrary code you need. The great thing about creating your own `ParcelType` compared to rolling your own solution is that that you inherent all the services provided by Postmaster. For instances, you can can create your own interface, settings, and event binding logic, then pass all that to whatever service the user chooses. It's extremely fast to create custom notifications using `ParcelTypes`.
 
-		<?php
+	<?php
 	namespace Craft;
 
 	use Craft\Craft;
