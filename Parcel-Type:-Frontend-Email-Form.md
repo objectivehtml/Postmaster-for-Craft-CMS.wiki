@@ -6,6 +6,8 @@ This parcel type is triggered by [front-end email forms](https://github.com/obje
 
 What extra conditionals should be used to validate this parcel? Return false is you want to prevent the email from sending.
 
+---
+
 ### Variables
 
 **email**
