@@ -89,7 +89,7 @@ Enter a JSON in the second parameter of the `send` method to define variables to
 			htmlBodyTemplate: 'emails/htmlTemplate',
 			bodyTemplate: 'email/plainTemplate',
 		},
-		sendDate: '01/01/2015 12:00:00'
+		sendDate: '2015-01-01 12:00:00'
 	} %}
 
 	{% set response = craft.postmaster.send(request, {
