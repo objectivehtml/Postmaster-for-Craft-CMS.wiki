@@ -9,6 +9,5 @@ Extra Conditional fields all work the same and are designed for you to add custo
 	// Prevent parcel from sending if user.someCustomField is a specified value
 	{% if user.someCustomField == 'some value' %}false{% endif %}
 
-
 	// Prevent parcel from sending if user.someCustomField is not a specified value
 	{% if user.someCustomField != 'some value' %}false{% endif %}
